@@ -15,7 +15,10 @@ export function listerLibelles(objets) {
 
 // ─── 2 ─── Renvoie les objets dont le statut correspond à celui demandé.
 export function filtrerParStatut(objets, statut) {
-
+   if (objets.length === 0) {
+      throw new Error("Tableau vide")
+   }
+   return objets.filter(objet => objet.statut === statut)
 }
 
 
