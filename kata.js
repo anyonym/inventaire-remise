@@ -9,26 +9,35 @@
 
 // ─── 1 ─── Renvoie un tableau contenant seulement les libellés des objets.
 export function listerLibelles(objets) {
-
+   return objets.map(objet => objet.libelle);
 }
 
 
 // ─── 2 ─── Renvoie les objets dont le statut correspond à celui demandé.
 export function filtrerParStatut(objets, statut) {
-
+   if (objets.length === 0) {
+      throw new Error("Tableau vide")
+   }
+   return objets.filter(objet => objet.statut === statut)
 }
 
 
 // ─── 3 ─── Renvoie l'objet qui porte cet id.
 //           S'il n'existe pas, renvoie null.
 export function trouverParId(objets, id) {
-
+   if (objets.length === 0) {
+      throw new Error("Tableau vide")
+   }
+   return objets.find(objet => objet.id === id) ?? null
 }
 
 
 // ─── 4 ─── Renvoie le poids total de tous les objets, arrondi à une décimale.
 export function poidsTotal(objets) {
-
+   const total = objets.reduce((poidsObjets, objet) => {
+      return poidsObjets + objet.poidsKg
+   }, 0)
+   return Math.round(total * 10) / 10
 }
 
 
