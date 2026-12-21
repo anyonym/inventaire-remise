@@ -34,7 +34,10 @@ export function trouverParId(objets, id) {
 
 // ─── 4 ─── Renvoie le poids total de tous les objets, arrondi à une décimale.
 export function poidsTotal(objets) {
-
+   const total = objets.reduce((poidsObjets, objet) => {
+      return poidsObjets + objet.poidsKg
+   }, 0)
+   return Math.round(total * 10) / 10
 }
 
 
